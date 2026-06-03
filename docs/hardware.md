@@ -227,4 +227,6 @@ Channel is marked in datasheet as ADC<X>_INP<N> where X is ADC instance number a
 
 In differential mode we need two pins, hence need for ADC<X>_INN<N>, the reading of ADC is showing voltage between ADC<X>_INP<N> and ADC<X>_INN<N>.
 
-In the BSP we configured GPIOA 5 as ADC1_INP2 in single-end mode.
+In the BSP we configured ADC1 channel 18 as internal CPU vrefint in single-end mode.
+
+More info about vrefint can be found in the manual in section 26.4.33 Monitoring the internal voltage reference.
