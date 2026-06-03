@@ -302,7 +302,7 @@
 
 &adc_1 {
 	pinctrl-names = "default", "sleep";
-	pinctrl-0 = <&adc1_pins_mx>;
+	pinctrl-0 = <&adc1_pins_mx>; // PIN 38
 	pinctrl-1 = <&adc1_sleep_pins_mx>;
 	status = "okay";
 
@@ -313,7 +313,14 @@
         adc1: adc@0 {
 	   status = "okay";	
 	   /delete-property/ dmas;
-           /delete-property/ dma-names;	
+           /delete-property/ dma-names;
+
+          channel@2 {
+            reg = <2>;
+            label = "adc1_inp2";
+            st,min-sample-time-ns = <9000>;
+          };
+		
         };
 	/* USER CODE END adc_1 */
 };
