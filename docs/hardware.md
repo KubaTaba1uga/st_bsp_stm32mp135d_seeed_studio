@@ -210,3 +210,21 @@ To connect to the SWD pins with a debugger we need some kind of connector. I sol
 
 ![Connector soldered with SWD pins](assets/swd_schematics_1.png)
 
+ADC
+----
+
+ADC allow us to measure a voltage level between two points in the circuit. 
+
+In STM32MP135 ADC has few possible operating modes:
+ - single-end: measure voltage between a pin and a ground.
+ - differential: measure voltage between two pins.
+ - scan: measure voltage on multiple channels at once.
+ - continuous: measure voltage on multiple channels based on the trigger.
+ 
+The ADC is composed of a multiplexer connected to 18 pins. Each pin represent a channel.
+
+Channel is marked in datasheet as ADC<X>_INP<N> where X is ADC instance number and N is channel number.
+
+In differential mode we need two pins, hence need for ADC<X>_INN<N>, the reading of ADC is showing voltage between ADC<X>_INP<N> and ADC<X>_INN<N>.
+
+In the BSP we configured GPIOA 5 as ADC1_INP2 in single-end mode.
