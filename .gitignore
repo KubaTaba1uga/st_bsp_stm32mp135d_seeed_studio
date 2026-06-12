@@ -5,3 +5,5 @@ _build
 *\#
 \#*
 third_party/*
+board/stm32mp135d_odyssey/rootfs/etc/network/*
+board/stm32mp135d_odyssey/rootfs/etc/wpa_supplicant.d/*
