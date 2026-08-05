@@ -196,6 +196,82 @@
 			pinmux = <STM32_PINMUX('A', 5, ANALOG)>; /* ADC1_INP2 */
 		};
 	};
+
+	tim3_pwm_pins_mx: tim3_pwm_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('B',  1, AF2)>; /* TIM3_CH4 */
+			bias-disable;
+			drive-push-pull;
+			slew-rate = <0>;
+		};
+	};
+
+	tim3_pwm_sleep_pins_mx: tim3_pwm_sleep_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('B',  1, ANALOG)>; /* TIM3_CH4 */
+		};
+	};
+	
+	tim4_pwm_pins_mx: tim4_pwm_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('D', 13, AF2)>; /* TIM4_CH2 */
+			bias-disable;
+			drive-push-pull;
+			slew-rate = <2>;
+		};
+	};
+
+	tim4_pwm_sleep_pins_mx: tim4_pwm_sleep_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('D', 13, ANALOG)>; /* TIM4_CH2 */
+		};
+	};
+
+	tim5_pwm_pins_mx: tim5_pwm_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('H', 11, AF2)>; /* TIM5_CH2 */
+			bias-disable;
+			drive-push-pull;
+			slew-rate = <2>;
+		};
+	};
+
+	tim5_pwm_sleep_pins_mx: tim5_pwm_sleep_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('H', 11, ANALOG)>; /* TIM5_CH2 */
+		};
+	};
+
+
+	tim14_pwm_pins_mx: tim14_pwm_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('F',  9, AF9)>; /* TIM14_CH1 */
+			bias-disable;
+			drive-push-pull;
+			slew-rate = <0>;
+		};
+	};
+
+	tim14_pwm_sleep_pins_mx: tim14_pwm_sleep_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('F',  9, ANALOG)>; /* TIM14_CH1 */
+		};
+	};
+	
+	tim16_pwm_pins_mx: tim16_pwm_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('B',  8, AF1)>; /* TIM16_CH1 */
+			bias-disable;
+			drive-push-pull;
+			slew-rate = <0>;
+		};
+	};
+
+	tim16_pwm_sleep_pins_mx: tim16_pwm_sleep_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('B',  8, ANALOG)>; /* TIM16_CH1 */
+		};
+	};
 	
 	/* USER CODE BEGIN pinctrl */
 	usb_connector_a_pin_mx: usb_connector_a_pin_mx-0 {
@@ -380,5 +456,99 @@
         line-name = "enable-usb-a";
     };
 };
-/* USER CODE END addons */
 
+&timers3 {
+	/delete-property/dmas;
+	/delete-property/dma-names;
+	status = "okay";
+
+	/* USER CODE BEGIN timers4 */
+	/* USER CODE END timers4 */
+	pwm {
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&tim3_pwm_pins_mx>;
+		pinctrl-1 = <&tim3_pwm_sleep_pins_mx>;
+		status = "okay";
+
+		/* USER CODE BEGIN pwm1 */
+		/* USER CODE END pwm1 */
+	};
+};
+
+&timers4 {
+	/delete-property/dmas;
+	/delete-property/dma-names;	
+	status = "okay";
+
+	/* USER CODE BEGIN timers4 */
+	/* USER CODE END timers4 */
+
+	pwm {
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&tim4_pwm_pins_mx>;
+		pinctrl-1 = <&tim4_pwm_sleep_pins_mx>;
+		status = "okay";
+
+		/* USER CODE BEGIN pwm1 */
+		/* USER CODE END pwm1 */
+	};
+};
+
+&timers5 {
+	/delete-property/dmas;
+	/delete-property/dma-names;	
+	status = "okay";
+
+	/* USER CODE BEGIN timers5 */
+	/* USER CODE END timers5 */
+
+	pwm {
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&tim5_pwm_pins_mx>;
+		pinctrl-1 = <&tim5_pwm_sleep_pins_mx>;
+		status = "okay";
+
+		/* USER CODE BEGIN pwm1 */
+		/* USER CODE END pwm1 */
+	};
+};
+
+&timers14 {
+	/delete-property/dmas;
+	/delete-property/dma-names;	
+	status = "okay";
+
+	/* USER CODE BEGIN timers14 */
+	/* USER CODE END timers14 */
+
+	pwm {
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&tim14_pwm_pins_mx>;
+		pinctrl-1 = <&tim14_pwm_sleep_pins_mx>;
+		status = "okay";
+
+		/* USER CODE BEGIN pwm1 */
+		/* USER CODE END pwm1 */
+	};
+};
+
+&timers16 {
+	/delete-property/dmas;
+	/delete-property/dma-names;	
+	status = "okay";
+
+	/* USER CODE BEGIN timers16 */
+	/* USER CODE END timers16 */
+
+	pwm {
+		pinctrl-names = "default", "sleep";
+		pinctrl-0 = <&tim16_pwm_pins_mx>;
+		pinctrl-1 = <&tim16_pwm_sleep_pins_mx>;
+		status = "okay";
+
+		/* USER CODE BEGIN pwm1 */
+		/* USER CODE END pwm1 */
+	};
+};
+
+/* User CODE END addons */
